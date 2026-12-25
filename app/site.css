@@ -134,7 +134,7 @@ footer,
 .portrait {
   position: absolute;
   inset: 0 0 0 28%;
-  background: var(--model) 72% center/cover;
+  background: var(--model) center 7%/cover;
   mask-image: linear-gradient(90deg, transparent, #000 58%);
   z-index: -1;
 }
@@ -335,7 +335,7 @@ footer p {
   }
   .portrait {
     inset: 0 0 22%;
-    background-position: 78% center;
+    background-position: 62% top;
     mask-image: linear-gradient(#000 40%, transparent 100%);
   }
   .intro {

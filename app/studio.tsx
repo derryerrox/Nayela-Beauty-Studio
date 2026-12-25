@@ -32,14 +32,14 @@ const treatments = [
     "Bridesmaids (each)|3,500",
   ],
 ];
-const photos = [3997379, 3373714, 247287, 3764013, 3997391, 1858175];
+const photos = [6659424, 2698021, 6954108, 20333494, 6954112, 6954109];
 const alt = [
-  "Choosing a nail colour",
-  "Natural brow detail",
-  "Smoky eyes and a deep berry lip",
-  "Bridal veil and mirror",
-  "Manicure in progress",
-  "Natural curls",
+  "Precision brush applying a red lip",
+  "Glossy red manicure with gold rings",
+  "Blending makeup along the cheekbone",
+  "Bronze eye makeup and natural curls",
+  "Choosing shades from a makeup palette",
+  "Applying makeup at a vanity",
 ];
 const links = ["services", "gallery", "studio", "menu", "faq", "contact"];
 const questions = [
@@ -163,8 +163,8 @@ export default function Studio({ page }: { page: string }) {
       <main
         style={
           {
-            "--model": "url(" + root + "/247287.jpg)",
-            "--hand": "url(" + root + "/3997391.jpg)",
+            "--model": "url(" + root + "/20333494.jpg)",
+            "--hand": "url(" + root + "/2698021.jpg)",
           } as React.CSSProperties
         }
         id="main"
@@ -242,15 +242,15 @@ export default function Studio({ page }: { page: string }) {
                 playsInline
                 muted
                 preload="none"
-                poster={root + "/poster.jpg"}
-                src={root + "/makeup.mp4"}
+                poster={root + "/lipstick.jpg"}
+                src={root + "/lipstick.mp4"}
                 aria-label="Makeup application, silent editorial film"
               >
                 Your browser cannot play this film.
               </video>
               <figcaption>
-                A makeup artist applies blush to a model. Silent stock film from
-                Mixkit.
+                A woman applies lipstick in the mirror. Silent stock film from
+                Pexels.
               </figcaption>
             </figure>
             <div className="controls">
