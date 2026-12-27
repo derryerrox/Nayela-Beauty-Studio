@@ -206,7 +206,6 @@ export default function Studio({ page }: { page: string }) {
                   className="card"
                   href={url("menu") + "#category-" + i}
                 >
-                  <small>View prices</small>
                   <Sub className="sub">{n}</Sub>
                   {
                     [
