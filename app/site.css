@@ -243,7 +243,6 @@ footer {
   overflow: auto;
   scroll-snap-type: x mandatory;
   scroll-behavior: smooth;
-  scrollbar-color: #ed477e transparent;
 }
 .rail img {
   width: min(72vw, 410px);
