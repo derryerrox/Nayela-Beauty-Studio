@@ -139,104 +139,108 @@ function Editor({ db, owner }: { db: SupabaseClient; owner: boolean }) {
   }, []);
   return (
     <div className="editor">
-      <h2>Studio editor</h2>
-      <fieldset disabled={busy}>
-        <label>
-          Website content
-          <select
-            value={slot}
-            onChange={(e) => command("history", e.target.value)}
-          >
-            {Object.keys(defaults).map((k) => (
-              <option key={k} value={k}>
-                {labels[k] || "Gallery photo " + (+k.slice(-1) + 1)}
-              </option>
-            ))}
-          </select>
-        </label>
-        {cap ? (
+      <h1>Studio editor</h1>
+      <div className="desk">
+        <fieldset disabled={busy}>
           <label>
-            Text · 8–{cap} characters
-            <textarea
-              rows={5}
-              maxLength={cap}
-              value={value}
-              onChange={(e) => set(e.target.value)}
-            />
+            Website content
+            <select
+              value={slot}
+              onChange={(e) => command("history", e.target.value)}
+            >
+              {Object.keys(defaults).map((k) => (
+                <option key={k} value={k}>
+                  {labels[k] || "Gallery photo " + (+k.slice(-1) + 1)}
+                </option>
+              ))}
+            </select>
           </label>
-        ) : (
-          <div className="choices">
-            {Object.entries(library).map(([id, alt]) => (
-              <button
-                key={id}
-                aria-pressed={id === value}
-                onClick={() => set(id)}
-              >
-                <Image
-                  width={120}
-                  height={100}
-                  src={base + "/" + id + ".jpg"}
-                  alt={alt}
-                />
-              </button>
-            ))}
-          </div>
-        )}
-        <button
-          disabled={!valid || value === (history[0]?.value ?? defaults[slot])}
-          onClick={() => command("publish", slot, value.trim())}
-        >
-          Publish
-        </button>
-        <button
-          disabled={!history.length}
-          onClick={() =>
-            command("restore", slot, String(history[1]?.version || 0))
-          }
-        >
-          Undo
-        </button>
-        <button onClick={() => command("history")}>Refresh</button>
-        <details>
-          <summary>Version history</summary>
-          {history.slice(1).map((r) => (
-            <div key={r.version}>
-              {new Date(r.changed).toLocaleString()} ·{" "}
-              {library[r.value || ""] || r.value || "Original"}{" "}
-              <button
-                onClick={() => command("restore", slot, String(r.version))}
-              >
-                Restore
-              </button>
+          {cap ? (
+            <label>
+              Text · 8–{cap} characters
+              <textarea
+                rows={5}
+                maxLength={cap}
+                value={value}
+                onChange={(e) => set(e.target.value)}
+              />
+            </label>
+          ) : (
+            <div className="choices">
+              {Object.entries(library).map(([id, alt]) => (
+                <button
+                  key={id}
+                  aria-pressed={id === value}
+                  onClick={() => set(id)}
+                >
+                  <Image
+                    width={120}
+                    height={100}
+                    src={base + "/" + id + ".jpg"}
+                    alt={alt}
+                  />
+                </button>
+              ))}
             </div>
-          ))}
-          <button onClick={() => command("restore", slot, "0")}>
-            Restore original
+          )}
+          <button
+            disabled={!valid || value === (history[0]?.value ?? defaults[slot])}
+            onClick={() => command("publish", slot, value.trim())}
+          >
+            Publish
           </button>
-        </details>
-        {owner && (
-          <details>
-            <summary>Partner access</summary>
-            {members.length === 0 && "No requests."}
-            {members.map((m) => (
-              <div key={m.id}>
-                {m.mailbox} · {m.access}
-                {m.access !== "approved" && (
-                  <button onClick={() => command("approve", m.id)}>
-                    Approve
-                  </button>
-                )}
-                {m.access !== "revoked" && (
-                  <button onClick={() => command("revoke", m.id)}>
-                    Revoke
-                  </button>
-                )}
+          <button
+            disabled={!history.length}
+            onClick={() =>
+              command("restore", slot, String(history[1]?.version || 0))
+            }
+          >
+            Undo
+          </button>
+          <button onClick={() => command("history")}>Refresh</button>
+          <p role="status">{note}</p>
+        </fieldset>
+        <fieldset disabled={busy}>
+          <details open>
+            <summary>Version history</summary>
+            {history.slice(1).map((r) => (
+              <div key={r.version}>
+                {new Date(r.changed).toLocaleString()} ·{" "}
+                {library[r.value || ""] || r.value || "Original"}{" "}
+                <button
+                  onClick={() => command("restore", slot, String(r.version))}
+                >
+                  Restore
+                </button>
               </div>
             ))}
+            <button onClick={() => command("restore", slot, "0")}>
+              Restore original
+            </button>
           </details>
-        )}
-      </fieldset>
-      <p role="status">{note}</p>
+          {owner && (
+            <details open>
+              <summary>Partner access</summary>
+              {members.length === 0 && "No requests."}
+              {members.map((m) => (
+                <div key={m.id}>
+                  {m.mailbox} · {m.access}
+                  {m.access !== "approved" && (
+                    <button onClick={() => command("approve", m.id)}>
+                      Approve
+                    </button>
+                  )}
+                  {m.access !== "revoked" && (
+                    <button onClick={() => command("revoke", m.id)}>
+                      Revoke
+                    </button>
+                  )}
+                </div>
+              ))}
+            </details>
+          )}
+        </fieldset>
+      </div>
     </div>
   );
 }
@@ -260,12 +264,13 @@ function Access() {
   if (session)
     return (
       <>
-        <div className="success" aria-label="Authorized">
+        <div className="success" role="status" aria-label="Authorized">
           ✓
         </div>
         <Editor {...session} />
         <button
           onClick={() => {
+            tab(false);
             void session.db.auth.signOut({ scope: "local" });
             grant(null);
           }}
@@ -292,7 +297,14 @@ function Access() {
       });
       if (signup) {
         if (!checks.every((c) => c[1])) return;
-        const { error } = await db.auth.signUp({ email, password: pass });
+        const { error } = await db.auth.signUp({
+          email,
+          password: pass,
+          options: {
+            emailRedirectTo:
+              "https://derryerrox.github.io/Nayela-Beauty-Studio/partner/",
+          },
+        });
         if (error) throw error;
         say(
           "Check your email for verification. Sign in after confirming your address to request access.",
@@ -420,59 +432,78 @@ function Access() {
     </>
   );
 }
+
+function Brand() {
+  return (
+    <Image
+      width={116}
+      height={110}
+      src={base + "/logo.png"}
+      alt="Nayela Beauty Studio"
+    />
+  );
+}
+export function PartnerPage() {
+  useEffect(() => {
+    const clear = () => {
+      const fragment = new URLSearchParams(location.hash.slice(1));
+      if (
+        fragment.has("access_token") ||
+        fragment.has("error") ||
+        fragment.has("refresh_token") ||
+        new URLSearchParams(location.search).has("code")
+      ) {
+        window.history.replaceState(
+          window.history.state,
+          "",
+          location.pathname,
+        );
+      }
+    };
+    clear();
+    // A restored tab must not reveal a previous in-memory dashboard.
+    const restore = (e: PageTransitionEvent) => {
+      if (e.persisted) location.reload();
+    };
+    window.addEventListener("pageshow", restore);
+    return () => window.removeEventListener("pageshow", restore);
+  }, []);
+  return (
+    <main className="partner">
+      <a className="back" aria-label="Back to studio" href={base + "/"}>
+        &larr;<span>Back</span>
+      </a>
+      <Theme />
+      <div className="glass workspace">
+        <Brand />
+        {active || setup ? <Access /> : <p>Partner access is unavailable.</p>}
+      </div>
+    </main>
+  );
+}
 export function Portal() {
-  const dialog = useRef<HTMLDialogElement>(null),
-    [open, set] = useState(false);
+  const dialog = useRef<HTMLDialogElement>(null);
   return (
     <>
-      <button
-        className="gate"
-        onClick={() => {
-          set(true);
-          dialog.current?.showModal();
-        }}
-      >
-        Partner Portal{!active && !setup && <span> · Coming soon</span>}
+      <button className="gate" onClick={() => dialog.current?.showModal()}>
+        Partner Portal
       </button>
-      <dialog
-        ref={dialog}
-        aria-label="Partner Portal"
-        onClose={() => set(false)}
-      >
+      <dialog ref={dialog} aria-labelledby="partner-invite">
         <button
           className="back"
           aria-label="Back to studio"
           onClick={() => dialog.current?.close()}
         >
-          ←<span>Back</span>
+          &larr;<span>Back</span>
         </button>
         <Theme portal />
         <div className="glass">
-          <Image
-            width={133}
-            height={126}
-            src={base + "/logo.png"}
-            alt="Nayela Beauty Studio"
-          />
-          {open &&
-            (active || setup ? (
-              <Access />
-            ) : (
-              <>
-                <h1>Partner Portal</h1>
-                <p>
-                  Partner access is being set up. Please contact the studio with
-                  any enquiries.
-                </p>
-                <a
-                  {...magnet}
-                  className="btn"
-                  href="mailto:sales.nayelastudio@gmail.com"
-                >
-                  Email the studio
-                </a>
-              </>
-            ))}
+          <Brand />
+          <h2 id="partner-invite">Partner Portal</h2>
+          <p>Sign in to manage the studio website or request partner access.</p>
+          <a {...magnet} className="btn" href={base + "/partner/"}>
+            Continue to sign in
+          </a>
         </div>
       </dialog>
     </>
