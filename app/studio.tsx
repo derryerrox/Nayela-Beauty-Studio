@@ -186,12 +186,8 @@ export default function Studio({ page }: { page: string }) {
               <p>{content.intro || defaults.intro}</p>
               <a {...magnet} className="btn" href="#services">
                 Explore treatments
-              </a>{" "}
-              <a className="line" href={url("menu")}>
-                View prices
               </a>
             </div>
-            <span className="credit">Editorial stock photography</span>
           </div>
         )}
         {show("services") && (

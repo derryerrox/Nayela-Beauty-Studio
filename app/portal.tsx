@@ -252,7 +252,7 @@ function Access() {
     owner: boolean;
   } | null>(null);
   const checks: [string, boolean][] = [
-    ["12 or more characters", pass.length >= 12],
+    ["8 or more characters", Array.from(pass).length >= 8],
     ["Uppercase and lowercase", /[A-Z]/.test(pass) && /[a-z]/.test(pass)],
     ["Number and symbol", /\d/.test(pass) && /[^a-zA-Z0-9\s]/.test(pass)],
     ["Passwords match", !!pass && pass === repeat],
@@ -365,6 +365,7 @@ function Access() {
             autoComplete={signup ? "new-password" : "current-password"}
             type={eye ? "text" : "password"}
             required
+            minLength={signup ? 8 : undefined}
             value={pass}
             onChange={(e) => change(e.target.value)}
           />
@@ -396,6 +397,7 @@ function Access() {
                 type={eye ? "text" : "password"}
                 required
                 autoComplete="new-password"
+                minLength={8}
                 value={repeat}
                 onChange={(e) => match(e.target.value)}
               />
