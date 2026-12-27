@@ -52,7 +52,7 @@ try {
       }
       if (route === "menu/") {
         await p.locator("select").selectOption("2");
-        await p.getByText("See Lash extensions ↓").click();
+        await p.getByText("See Lash extensions").click();
         assert(p.url().endsWith("#category-2"));
       }
       if (route === "faq/") {

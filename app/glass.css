@@ -1,0 +1,564 @@
+html {
+  color-scheme: dark;
+  --surface: #141216;
+  --ink: white;
+  --sub: #ff94b8;
+  --wash: #ffffff09;
+  --pane: #141216ad;
+  --rim: #ffffff37;
+  --sheen: #ffffff1a;
+  --rose: #ed477e;
+}
+html[data-theme="light"] {
+  color-scheme: light;
+  --surface: white;
+  --ink: #141216;
+  --sub: #9f174b;
+  --wash: #ed477e0a;
+  --pane: #fff9fadd;
+  --rim: #ffffffc2;
+  --sheen: #ffffff88;
+}
+body {
+  background: var(--surface);
+  color: var(--ink);
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-new(root) {
+  z-index: 2;
+}
+::view-transition-old(root) {
+  z-index: 1;
+}
+.sr {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.theme {
+  border-radius: 50%;
+  font: 23px/1 Georgia;
+  padding: 0;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  color: inherit;
+  background: var(--wash);
+  box-shadow:
+    inset 0 1px var(--rim),
+    0 2px 8px #0001;
+}
+.theme:hover,
+.burger:hover {
+  background: #ed477e21;
+}
+.night,
+[data-theme="light"] .day {
+  display: none;
+}
+[data-theme="light"] .night {
+  display: inline;
+}
+header,
+.glass,
+.card,
+nav.open {
+  border: 1px solid var(--rim);
+  background:
+    linear-gradient(
+      153deg,
+      var(--sheen),
+      transparent 32%,
+      #ed477e08 76%,
+      var(--wash)
+    ),
+    var(--pane);
+  backdrop-filter: saturate(165%) blur(26px);
+  -webkit-backdrop-filter: saturate(165%) blur(26px);
+  box-shadow:
+    0 12px 48px #10081120,
+    0 4px 38px #ed477e14,
+    inset 0 1px 1px #ffffff42,
+    inset 0 -2px 4px #0001;
+}
+header {
+  top: clamp(12px, 2vw, 26px);
+  width: min(92%, 1220px);
+  left: 50%;
+  translate: -50%;
+  padding: 7px 12px;
+  gap: 7px;
+}
+header:before,
+.glass:before,
+.card:before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    171deg,
+    #fff2,
+    transparent 33%,
+    transparent 80%,
+    #ffffff08
+  );
+  box-shadow: inset 0 1px 1px #fff2;
+}
+header > a:first-child {
+  position: relative;
+  border-radius: 100px;
+  display: grid;
+  place-items: center;
+  background: #141216c9;
+  margin-left: 3px;
+  width: 74px;
+  height: 66px;
+}
+header img {
+  height: 62px;
+  width: 66px;
+}
+header .btn,
+.intro .btn,
+.glass button:not(.eye, .tabs button, .choices button) {
+  box-shadow:
+    0 5px 23px #ed477e29,
+    inset 0 1px 1px #fffeeebe;
+}
+nav {
+  gap: 3px;
+  padding: 5px;
+  border-radius: 50px;
+  background: #0000000e;
+  box-shadow:
+    0 1px #fff2,
+    inset 0 1px 4px #0001;
+}
+nav a {
+  padding: 10px clamp(11px, 1.4vw, 22px);
+  border-radius: 30px;
+  transition:
+    background 0.25s,
+    transform 0.25s;
+}
+nav a:hover,
+nav a[aria-current] {
+  color: var(--ink);
+  text-decoration: none;
+  background: #ed477e24;
+  box-shadow: inset 0 1px 1px var(--rim);
+}
+nav a[aria-current] {
+  animation: bloom 0.4s both;
+}
+@keyframes bloom {
+  from {
+    opacity: 0.5;
+    transform: scale(0.9);
+  }
+}
+button:active,
+.btn:active,
+nav a:active {
+  scale: 0.95;
+}
+button:disabled {
+  opacity: 0.62;
+  cursor: default;
+}
+.skip {
+  color: white;
+}
+a.btn:hover,
+header a:hover {
+  text-decoration: none;
+}
+.hero,
+.about,
+footer {
+  color: #fff;
+}
+.inner,
+.split,
+.gallery {
+  background:
+    radial-gradient(ellipse at 85% 24%, #ed477e18, transparent 48%),
+    var(--surface);
+}
+.inner {
+  min-height: 120px;
+}
+.inner:empty {
+  min-height: 105px;
+}
+.inner section {
+  animation: slide 0.55s both;
+}
+@keyframes slide {
+  from {
+    transform: translateY(15px);
+    opacity: 0.35;
+  }
+}
+.split i,
+.card small,
+.inner section:not(.about, .light) i {
+  color: var(--sub);
+}
+.card {
+  position: relative;
+  padding: clamp(36px, 6vw, 85px) 8%;
+  border-radius: 36px;
+  margin-bottom: 22px;
+  background-color: var(--wash);
+}
+.card:hover,
+.card:focus-visible {
+  transform: scale(1.018);
+  background-color: #ed477e10;
+  box-shadow:
+    0 12px 60px #ed477e20,
+    inset 0 1px var(--rim);
+}
+.controls button {
+  font-size: 14px;
+  padding: 13px 22px;
+}
+.rail img {
+  border-radius: 28px;
+}
+details[open] p {
+  animation: slide 0.3s both;
+}
+.light select {
+  color-scheme: light;
+}
+[data-theme="dark"] .light,
+html:not([data-theme]) .light {
+  background: #20181e;
+  color: white;
+}
+html:not([data-theme="light"]) .light i {
+  color: var(--sub);
+}
+[data-theme="light"] .hero,
+[data-theme="light"] .about,
+[data-theme="light"] footer {
+  background: linear-gradient(125deg, #fff 4%, #fce8ef 40%, #f7cddd 68%, #fff);
+  color: #141216;
+}
+[data-theme="light"] .intro {
+  text-shadow: none;
+}
+[data-theme="light"] i {
+  color: #9f174b;
+}
+[data-theme="light"] .portrait {
+  mask-image: linear-gradient(90deg, transparent 4%, #000 66%);
+}
+.credit {
+  color: white;
+}
+@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  body:after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 3;
+    background: radial-gradient(
+      330px at var(--x, -500px) var(--y, -500px),
+      #ed477e11,
+      transparent
+    );
+  }
+}
+.gate {
+  background: var(--wash);
+  color: inherit;
+  border: 1px solid #91818a77;
+  font-weight: 500;
+}
+.gate:hover {
+  background: #ed477e18;
+}
+.gate span {
+  font-size: 12px;
+}
+dialog {
+  margin: 0;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  padding: 88px 16px 44px;
+  border: none;
+  color: white;
+  background: #100e11;
+  isolation: isolate;
+  overflow: auto;
+  --pane: #2819236e;
+  --rim: #fff3;
+  --sheen: #fff1;
+  --wash: #fff1;
+  color-scheme: dark;
+}
+dialog[open] {
+  display: flex;
+  animation: slide 0.36s both;
+}
+dialog::backdrop {
+  background: #141216;
+}
+dialog:after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse 40% 55% at 22% 20%, #ed477e41, transparent),
+    radial-gradient(ellipse 50% 60% at 82% 78%, #ed477e2f, transparent);
+  animation: glow 15s alternate infinite ease-in-out;
+}
+@keyframes glow {
+  to {
+    transform: scale(1.25) translate(13%, 6%);
+  }
+}
+.glass {
+  position: relative;
+  max-width: 480px;
+  width: 100%;
+  margin: auto;
+  border-radius: 52px;
+  padding: 32px clamp(20px, 4vw, 42px);
+  text-align: center;
+  box-shadow:
+    0 18px 90px #ed477e19,
+    0 22px 62px #0007,
+    inset 0 1px 2px #fff4;
+}
+.glass > img {
+  object-fit: contain;
+}
+.glass h1,
+.glass h2 {
+  font-size: clamp(32px, 5vw, 46px);
+  margin: 16px 0 24px;
+}
+.glass p {
+  font-size: 15px;
+}
+.back {
+  position: fixed;
+  top: 20px;
+  left: 22px;
+  background: #fff1;
+  color: white;
+  display: flex;
+  align-items: center;
+  font-size: 22px;
+  padding: 12px 16px;
+  z-index: 2;
+  box-shadow: inset 0 1px #fff3;
+}
+.back span {
+  overflow: hidden;
+  max-width: 0;
+  transition: 0.3s;
+  font: 14px Arial;
+}
+.back:hover,
+.back:focus-visible {
+  background: #ffffff24;
+}
+.back:is(:hover, :focus-visible) span {
+  max-width: 60px;
+  padding-left: 9px;
+}
+.tabs {
+  display: flex;
+  background: #0003;
+  padding: 5px;
+  border-radius: 36px;
+  box-shadow: inset 0 1px 4px #0003;
+}
+.tabs button {
+  flex: 1;
+  background: none;
+  color: white;
+  padding: 14px 6px;
+}
+.tabs button[aria-pressed="true"] {
+  background: #ffffff1f;
+  box-shadow:
+    inset 0 1px #fff4,
+    0 4px 12px #0002;
+  animation: bloom 0.3s both;
+}
+.glass form,
+.editor {
+  text-align: left;
+  position: relative;
+  animation: slide 0.32s both;
+}
+.glass label {
+  display: block;
+  font-size: 14px;
+  margin: 14px 0;
+}
+.glass input,
+.glass textarea,
+.glass select {
+  display: block;
+  font: 16px Arial;
+  border: 1px solid #fff3;
+  border-radius: 24px;
+  background: #141216ab;
+  color: white;
+  padding: 14px 18px;
+  width: 100%;
+  margin: 6px 0;
+}
+.glass input {
+  height: 48px;
+  padding-right: 52px;
+}
+.eye {
+  position: absolute;
+  right: 5px;
+  top: 121px;
+  color: white;
+  background: transparent;
+  padding: 8px;
+}
+.glass form > button:last-child {
+  width: 100%;
+}
+.glass ul {
+  font-size: 13px;
+  list-style: none;
+  padding: 0;
+}
+.met {
+  color: #ffabc7;
+}
+.success {
+  width: 50px;
+  height: 50px;
+  line-height: 48px;
+  border-radius: 100%;
+  box-shadow: 0 0 0 2px #ed477e;
+  color: #ffabc7;
+  font-size: 26px;
+  margin: auto;
+  animation: bloom 0.5s both;
+}
+.editor fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.editor button {
+  padding: 12px;
+  margin: 3px;
+}
+.choices {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+.choices button {
+  padding: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  background: transparent;
+}
+.choices img {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+}
+.choices button[aria-pressed="true"] {
+  outline: 3px solid #ed477e;
+}
+@media (max-width: 850px) {
+  header {
+    width: 96%;
+    padding: 6px;
+    gap: 2px;
+  }
+  header > a:first-child {
+    width: 57px;
+    height: 54px;
+  }
+  header img {
+    width: 54px;
+    height: 51px;
+  }
+  header .btn,
+  header .burger {
+    font-size: 13px;
+    padding: 14px 10px;
+  }
+  .burger {
+    color: inherit;
+  }
+  nav.open {
+    top: calc(100% + 8px);
+    background-color: color-mix(in srgb, var(--surface) 94%, transparent);
+  }
+  [data-theme="light"] .portrait {
+    mask-image: linear-gradient(#000 38%, transparent 88%);
+  }
+  [data-theme="light"] .intro {
+    background: linear-gradient(transparent, #fce8ef88 35%);
+    box-shadow: none;
+  }
+  [data-theme="light"] .intro small {
+    background: #fce8eff2;
+    border-radius: 12px;
+    padding: 5px 8px;
+    display: inline-block;
+  }
+  .card {
+    padding: 36px 7%;
+  }
+}
+@media (max-width: 360px) {
+  header .btn,
+  header .burger {
+    font-size: 12px;
+    padding: 13px 7px;
+  }
+  .theme {
+    width: 38px;
+    height: 38px;
+  }
+  .intro small {
+    font-size: 9px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

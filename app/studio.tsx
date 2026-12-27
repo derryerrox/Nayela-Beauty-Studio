@@ -1,4 +1,6 @@
 "use client";
+import { Theme, magnet } from "./effects";
+import { Portal, useContent, library, defaults } from "./portal";
 import Image from "next/image";
 import { useState, useRef } from "react";
 const root = process.env.NEXT_PUBLIC_BASE_PATH || "";
@@ -31,15 +33,6 @@ const treatments = [
     "Bride-only package|10,000",
     "Bridesmaids (each)|3,500",
   ],
-];
-const photos = [6659424, 2698021, 6954108, 20333494, 6954112, 6954109];
-const alt = [
-  "Precision brush applying a red lip",
-  "Glossy red manicure with gold rings",
-  "Blending makeup along the cheekbone",
-  "Bronze eye makeup and natural curls",
-  "Choosing shades from a makeup palette",
-  "Applying makeup at a vanity",
 ];
 const links = ["services", "gallery", "studio", "menu", "faq", "contact"];
 const questions = [
@@ -104,6 +97,7 @@ export default function Studio({ page }: { page: string }) {
     [index, select] = useState(0);
   const rail = useRef<HTMLDivElement>(null),
     menu = useRef<HTMLButtonElement>(null);
+  const content = useContent();
   const show = (s: string) => !page || page === s;
   const Sub = page ? "h2" : "h3";
   const Title = page ? "h1" : "h2";
@@ -149,7 +143,10 @@ export default function Studio({ page }: { page: string }) {
             </a>
           ))}
         </nav>
+        <Theme />
         <a
+          onPointerMove={magnet}
+          onPointerLeave={(e) => (e.currentTarget.style.translate = "")}
           className="btn"
           href={url(
             process.env.NEXT_PUBLIC_BROCHURE === "1"
@@ -157,14 +154,20 @@ export default function Studio({ page }: { page: string }) {
               : "appointment",
           )}
         >
-          Plan a visit ↗
+          Plan a visit
         </a>
       </header>
       <main
         style={
           {
-            "--model": "url(" + root + "/20333494.jpg)",
-            "--hand": "url(" + root + "/2698021.jpg)",
+            "--model":
+              "url(" + root + "/" + (content.hero || defaults.hero) + ".jpg)",
+            "--hand":
+              "url(" +
+              root +
+              "/" +
+              (content.serviceImage || defaults.serviceImage) +
+              ".jpg)",
           } as React.CSSProperties
         }
         id="main"
@@ -175,18 +178,15 @@ export default function Studio({ page }: { page: string }) {
           <div className="hero">
             <div className="portrait" />
             <div className="intro">
-              <small>Nayela Beauty Studio　 /　 Tudor, Mombasa</small>
+              <small>Nayela Beauty Studio · Tudor, Mombasa</small>
               <h1>
                 Beauty in
                 <br />
                 <i>every detail.</i>
               </h1>
-              <p>
-                Nails, brows, lashes and makeup for everyday looks and wedding
-                days.
-              </p>
+              <p>{content.intro || defaults.intro}</p>
               <a className="btn" href="#services">
-                Explore treatments ↓
+                Explore treatments
               </a>{" "}
               <a className="line" href={url("menu")}>
                 View prices
@@ -198,7 +198,7 @@ export default function Studio({ page }: { page: string }) {
         {show("services") && (
           <section id="services" className="split">
             <div className="pin">
-              <small>01　 /　 Services</small>
+              <small>Services</small>
               <Title>
                 The <i>edit</i>
               </Title>
@@ -211,7 +211,7 @@ export default function Studio({ page }: { page: string }) {
                   className="card"
                   href={url("menu") + "#category-" + i}
                 >
-                  <small>0{i + 1}　 /　 View prices ↗</small>
+                  <small>View prices</small>
                   <Sub className="sub">{n}</Sub>
                   {
                     [
@@ -228,10 +228,11 @@ export default function Studio({ page }: { page: string }) {
         )}
         {show("gallery") && (
           <section className="gallery">
-            <small>02　 /　 Gallery</small>
+            <small>Gallery</small>
             <Title>Inspiration</Title>
             <p>
-              Stock photography for inspiration. These are editorial examples.
+              Stock photography for inspiration.{" "}
+              {content.galleryIntro || defaults.galleryIntro}
             </p>
             <figure style={{ margin: "24px 0 40px" }}>
               <video
@@ -267,7 +268,7 @@ export default function Studio({ page }: { page: string }) {
                     })
                   }
                 >
-                  {n < 0 ? "←" : "→"}
+                  {n < 0 ? "Previous" : "Next"}
                 </button>
               ))}
             </div>
@@ -278,37 +279,35 @@ export default function Studio({ page }: { page: string }) {
               role="region"
               aria-label="Inspiration photos"
             >
-              {photos.map((p, i) => (
-                <Image
-                  key={p}
-                  width={600}
-                  height={800}
-                  src={root + "/" + p + ".jpg"}
-                  alt={alt[i]}
-                />
-              ))}
+              {Object.keys(defaults)
+                .filter((k) => k.startsWith("photo"))
+                .map((k) => (
+                  <Image
+                    key={k}
+                    width={600}
+                    height={800}
+                    src={root + "/" + (content[k] || defaults[k]) + ".jpg"}
+                    alt={library[content[k] || defaults[k]]}
+                  />
+                ))}
             </div>
           </section>
         )}
         {show("studio") && (
           <section className="about">
-            <small>03　 /　 About Nayela</small>
+            <small>About Nayela</small>
             <Title>
               In the heart of <i>Tudor.</i>
             </Title>
-            <p>
-              Nayela Beauty Studio brings nail care, waxing, brow shaping,
-              lashes and makeup together in Mombasa. Bring a shade you love or a
-              photo of the look you have in mind.
-            </p>
+            <p>{content.about || defaults.about}</p>
             <a className="line" href={url("contact")}>
-              Contact the studio ↗
+              Contact the studio
             </a>
           </section>
         )}
         {show("menu") && (
           <section className="light">
-            <small>04　 /　 Treatment menu</small>
+            <small>Treatment menu</small>
             <Title>
               Find your <i>look.</i>
             </Title>
@@ -328,7 +327,7 @@ export default function Studio({ page }: { page: string }) {
               </select>
             </label>
             <a href={"#category-" + index} className="btn">
-              See {names[index]} ↓
+              See {names[index]}
             </a>
             {names.map((n, i) => (
               <div key={n} id={"category-" + i}>
@@ -346,14 +345,14 @@ export default function Studio({ page }: { page: string }) {
             ))}
             <p>
               <a className="line" href={root + "/menu.pdf"}>
-                Full treatment menu and prices (PDF) ↗
+                Full treatment menu and prices (PDF)
               </a>
             </p>
           </section>
         )}
         {show("faq") && (
           <section>
-            <small>05　 /　 FAQ</small>
+            <small>FAQ</small>
             <Title>Before your visit</Title>
             {questions.map(([q, a]) => (
               <details key={q}>
@@ -368,7 +367,7 @@ export default function Studio({ page }: { page: string }) {
         )}
       </main>
       <footer>
-        <small>Tudor　 /　 Mombasa</small>
+        <small>Tudor · Mombasa</small>
         {page === "contact" ? (
           <h1>Contact Nayela</h1>
         ) : (
@@ -377,7 +376,7 @@ export default function Studio({ page }: { page: string }) {
           </h2>
         )}
         <a className="btn" href="tel:+254114739032">
-          +254 114 739 032 ↗
+          +254 114 739 032
         </a>{" "}
         <a className="line" href="mailto:sales.nayelastudio@gmail.com">
           sales.nayelastudio@gmail.com
@@ -386,6 +385,7 @@ export default function Studio({ page }: { page: string }) {
           © Nayela Beauty Studio ·{" "}
           <a href={root + "/credits.txt"}>Stock image credits</a>
         </p>
+        <Portal />
       </footer>
     </>
   );
