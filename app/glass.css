@@ -623,7 +623,6 @@ dialog::backdrop {
 }
 html body dialog[open] {
   background: transparent;
-  scrollbar-width: none;
 }
 .partner {
   display: flex;
@@ -632,9 +631,11 @@ html body dialog[open] {
   height: auto;
   overflow: clip;
 }
-html:has(.partner),
-.partner textarea {
+html {
   scrollbar-width: none;
+}
+html::-webkit-scrollbar {
+  display: none;
 }
 .partner .theme {
   position: fixed;
