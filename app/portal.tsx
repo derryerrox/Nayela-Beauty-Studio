@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { Theme, magnet } from "./effects";
 import Image from "next/image";
 import type { SupabaseClient } from "@supabase/supabase-js";
 const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
@@ -443,6 +444,7 @@ export function Portal() {
         >
           ←<span>Back</span>
         </button>
+        <Theme portal />
         <div className="glass">
           <Image
             width={133}
@@ -460,7 +462,11 @@ export function Portal() {
                   Partner access is being set up. Please contact the studio with
                   any enquiries.
                 </p>
-                <a className="btn" href="mailto:sales.nayelastudio@gmail.com">
+                <a
+                  {...magnet}
+                  className="btn"
+                  href="mailto:sales.nayelastudio@gmail.com"
+                >
                   Email the studio
                 </a>
               </>

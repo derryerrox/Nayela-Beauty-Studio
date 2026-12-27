@@ -255,7 +255,8 @@ html:not([data-theme="light"]) .light i {
   color: white;
 }
 @media (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  body:after {
+  body:after,
+  dialog:before {
     content: "";
     position: fixed;
     inset: 0;
@@ -541,4 +542,74 @@ dialog:after {
     transition: none !important;
     scroll-behavior: auto !important;
   }
+}
+
+.theme {
+  display: grid;
+  place-items: center;
+  border: 0;
+}
+.theme svg {
+  display: block;
+}
+dialog .theme {
+  position: fixed;
+  top: 20px;
+  right: 22px;
+  z-index: 4;
+}
+dialog .back {
+  height: 44px;
+}
+[data-theme="light"] dialog {
+  background: #fce8ef;
+  color: #141216;
+  --pane: #fff9fabb;
+  --sheen: #ffffff88;
+  --wash: #ed477e12;
+  color-scheme: light;
+}
+[data-theme="light"] dialog .back {
+  background: #ed477e12;
+  color: #141216;
+}
+[data-theme="light"] .glass > img {
+  background: #141216;
+  border-radius: 36px;
+  padding: 7px;
+}
+[data-theme="light"] .glass :is(input, textarea, select) {
+  background: #ffffffbb;
+  color: #141216;
+}
+[data-theme="light"] .met {
+  color: #941747;
+}
+@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  a.btn {
+    transition:
+      translate 0.53s cubic-bezier(0.18, 1.65, 0.36, 1),
+      transform 0.22s,
+      background 0.24s;
+  }
+  a.btn:hover {
+    transition-duration: 0.15s, 0.22s, 0.24s;
+  }
+}
+[data-theme="light"] .tabs button {
+  color: #141216;
+}
+[data-theme="light"] .tabs button[aria-pressed="true"] {
+  background: #fff9;
+}
+dialog .theme {
+  width: 44px;
+  height: 44px;
+}
+.theme:hover,
+.back:hover {
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  button:hover, .btn:hover { transform: none; }
 }

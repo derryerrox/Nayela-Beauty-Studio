@@ -145,8 +145,7 @@ export default function Studio({ page }: { page: string }) {
         </nav>
         <Theme />
         <a
-          onPointerMove={magnet}
-          onPointerLeave={(e) => (e.currentTarget.style.translate = "")}
+          {...magnet}
           className="btn"
           href={url(
             process.env.NEXT_PUBLIC_BROCHURE === "1"
@@ -185,7 +184,7 @@ export default function Studio({ page }: { page: string }) {
                 <i>every detail.</i>
               </h1>
               <p>{content.intro || defaults.intro}</p>
-              <a className="btn" href="#services">
+              <a {...magnet} className="btn" href="#services">
                 Explore treatments
               </a>{" "}
               <a className="line" href={url("menu")}>
@@ -326,7 +325,7 @@ export default function Studio({ page }: { page: string }) {
                 ))}
               </select>
             </label>
-            <a href={"#category-" + index} className="btn">
+            <a href={"#category-" + index} {...magnet} className="btn">
               See {names[index]}
             </a>
             {names.map((n, i) => (
@@ -375,7 +374,7 @@ export default function Studio({ page }: { page: string }) {
             Get in <i>touch.</i>
           </h2>
         )}
-        <a className="btn" href="tel:+254114739032">
+        <a {...magnet} className="btn" href="tel:+254114739032">
           +254 114 739 032
         </a>{" "}
         <a className="line" href="mailto:sales.nayelastudio@gmail.com">

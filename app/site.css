@@ -185,7 +185,8 @@ p {
 .line {
   display: inline-block;
   margin: 16px 12px;
-  border-bottom: 1px solid #ed477e;
+  color: var(--sub);
+  font-weight: 600;
 }
 .inner {
   padding-top: 115px;
@@ -276,12 +277,12 @@ select {
   color: #141216;
   max-width: 100%;
   margin: 12px 0 24px;
-  border: 1px solid #777;
+  border: 0;
+  box-shadow: 0 4px 24px #14121618;
 }
 .row,
 summary {
   padding: 18px 0;
-  border-bottom: 1px solid #81717a88;
   gap: 16px;
 }
 .row strong {
